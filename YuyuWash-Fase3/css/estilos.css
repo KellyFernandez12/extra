@@ -1,0 +1,67 @@
+:root {
+    color-scheme: light;
+    --turquesa: #168C9A;
+    --turquesa-oscuro: #10717c;
+    --texto: #17343A;
+    --fondo: #F4F8F8;
+    --blanco: #FFFFFF;
+    --exito-fondo: #e7f6ef;
+    --exito-texto: #17613d;
+    --error-fondo: #fff0ee;
+    --error-texto: #9b2c22;
+    --borde: #d9e5e6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Inter, Nunito, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+}
+
+a { color: var(--turquesa-oscuro); }
+a:focus-visible { outline: 3px solid #e5a92b; outline-offset: 3px; }
+
+.cabecera { background: var(--blanco); border-bottom: 1px solid var(--borde); }
+.barra {
+    width: min(100% - 2rem, 1040px);
+    min-height: 76px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.marca { display: inline-flex; align-items: center; gap: .7rem; color: var(--texto); text-decoration: none; font-size: 1.15rem; font-weight: 800; }
+.marca small { display: block; color: #547075; font-size: .72rem; font-weight: 500; }
+.marca-icono { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--turquesa); color: var(--blanco); }
+nav { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+nav a { color: var(--texto); text-decoration: none; font-weight: 650; }
+nav a:hover { color: var(--turquesa-oscuro); }
+
+.contenedor { width: min(100% - 2rem, 880px); margin: 3rem auto; flex: 1; }
+.tarjeta { margin-bottom: 1.25rem; padding: clamp(1.25rem, 4vw, 2rem); background: var(--blanco); border: 1px solid var(--borde); border-radius: 18px; box-shadow: 0 8px 24px rgb(23 52 58 / 5%); }
+.etiqueta { margin: 0 0 .4rem; color: var(--turquesa-oscuro); font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+h1, h2 { margin-top: 0; line-height: 1.2; }
+h1 { margin-bottom: 1.25rem; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+h2 { font-size: 1.35rem; }
+.mensaje { display: grid; gap: .15rem; padding: 1rem 1.1rem; border-radius: 12px; }
+.mensaje-exito { background: var(--exito-fondo); color: var(--exito-texto); }
+.mensaje-error { background: var(--error-fondo); color: var(--error-texto); }
+.conteo { margin: 1rem 0 0; }
+.nota { color: #526b70; }
+code { overflow-wrap: anywhere; }
+.pie { padding: 1.2rem 1rem; color: #526b70; text-align: center; font-size: .9rem; }
+.pie p { margin: 0; }
+
+@media (max-width: 560px) {
+    .barra { align-items: flex-start; flex-direction: column; justify-content: center; padding: .85rem 0; }
+    nav { gap: 1rem; }
+    .contenedor { margin: 1.5rem auto; }
+}
